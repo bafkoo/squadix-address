@@ -11,8 +11,9 @@ It keeps your original objects and custom fields. Zero runtime dependencies.
 ## Try it
 
 From a checkout with Node.js 22 or 24, run `npm ci` and `npm run example`.
-To test before publication, run `npm pack` and install the resulting .tgz in another
-project. After publication use `npm install squadix-address`. ESM, ES2022.
+Registry installation (once available): `npm install squadix-address@0.1.0`.
+Alternatively, download [the release archive](https://github.com/bafkoo/squadix-address/releases/download/v0.1.0/squadix-address-0.1.0.tgz)
+and run `npm install ./squadix-address-0.1.0.tgz`. ESM, ES2022.
 
 ```js
 import { createAddressIndex } from 'squadix-address'

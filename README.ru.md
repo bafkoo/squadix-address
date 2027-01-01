@@ -11,9 +11,9 @@
 ## Быстрый старт
 
 Из исходников на Node.js 22 или 24 выполните `npm ci`, затем `npm run example`.
-До публикации выполните `npm pack` и установите созданный архив в другом проекте
-командой `npm install путь-к-архиву.tgz`. После публикации используйте
-`npm install squadix-address`. Формат модуля ESM, стандарт ES2022.
+Для установки из реестра после публикации выполните `npm install squadix-address@0.1.0`.
+Также можно скачать [архив релиза](https://github.com/bafkoo/squadix-address/releases/download/v0.1.0/squadix-address-0.1.0.tgz)
+и выполнить `npm install ./squadix-address-0.1.0.tgz`. Формат модуля ESM, стандарт ES2022.
 
 ```js
 import { createAddressIndex } from 'squadix-address'
