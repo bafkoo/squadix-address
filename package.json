@@ -1,0 +1,54 @@
+{
+  "name": "squadix-address",
+  "version": "0.1.0",
+  "description": "Offline Russian address search for JavaScript and TypeScript with aliases, house numbers and typo tolerance.",
+  "keywords": [
+    "address",
+    "search",
+    "russian",
+    "gar",
+    "fias",
+    "offline",
+    "typescript"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bafkoo/squadix-address.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bafkoo/squadix-address/issues"
+  },
+  "homepage": "https://github.com/bafkoo/squadix-address#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.ru.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "example": "npm run build && node examples/search.mjs",
+    "check": "npm test && node scripts/check-package.mjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

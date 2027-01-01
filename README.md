@@ -1,0 +1,55 @@
+# Squadix Address
+
+[Русский](README.ru.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+Search Russian street addresses in your own records, offline. The TypeScript index
+handles abbreviations, house numbers, street aliases and small spelling mistakes.
+It keeps your original objects and custom fields. Zero runtime dependencies.
+
+## Try it
+
+From a checkout with Node.js 22 or 24, run `npm ci` and `npm run example`.
+To test before publication, run `npm pack` and install the resulting .tgz in another
+project. After publication use `npm install squadix-address`. ESM, ES2022.
+
+```js
+import { createAddressIndex } from 'squadix-address'
+
+const index = createAddressIndex([
+  { street: 'ул. Зелёная', number: '12а', kind: 'д.', id: 'demo-1' },
+  { street: 'ул. Зелёная', number: '14', kind: 'д.', id: 'demo-2' }
+], { city: 'Казань' })
+
+console.log(index.search('г. Казань, Зеленая 12A').hits)
+```
+
+The first hit is the original demo-1 row with match `exact`.
+
+## API
+
+`createAddressIndex(rows, options)` returns `{ streetCount, search }`.
+Build once per city and rebuild after changing a row. The library does not supply
+address records, infer a city, geocode or verify that an address exists in real life.
+
+| Input | Meaning |
+| --- | --- |
+| street, number, kind | Required strings. Include the street type and use a house kind such as `д.` or `зд.` |
+| id, guid, postcode, cadastre | Optional strings for case-insensitive lookup. A GAR ID can be prefixed with `ГАР ` |
+| options.city | City name or array of equivalent names stripped from the start or end of queries |
+| options.aliases | Record mapping exact street field values to arrays of alternative names |
+
+Pass `{}` for a neutral index. Omitting options selects the exported `nalchik`
+preset for Squadix Maps compatibility. City labels are a parsing aid. Partition
+mixed-city data yourself before indexing.
+
+`search(text)` returns `{ hits, numbered, recognized }`. Each hit has `row` and
+`match`. Identifiers are checked first. Exact street names and aliases take
+priority over prefixes and typos. A generic house marker may fall back to another
+building kind. Match values are `identifier`, `exact`, `alias`, `prefix`,
+`typo` and `kind`. A recognized street with a missing house returns
+`recognized: true`, `numbered: true` and an empty array. Ambiguous matches
+are preserved. Ask users to select a result before using it for delivery.
+
+Queries longer than 180 trimmed characters return no hits. Street search expects
+Cyrillic. Fuzzy searches scan street variants. Test latency on your own data.
+The MIT license covers the code. Check redistribution rights for your data separately.

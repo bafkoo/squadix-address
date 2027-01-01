@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tgz
+.env*
+.npmrc
+*.log
+coverage/
+.vscode/
+.idea/
+.DS_Store
+*.tsbuildinfo
+*.local.*
