@@ -6,4 +6,4 @@
 4. Sign in with `npm login` and check `npm whoami`. Confirm the registry and availability again. Use `npm publish --access public` from the clean, tested commit. Complete any interactive authentication. Never commit tokens.
 5. Verify the registry version and install from the registry in a clean project. Tag that commit as v0.1.0, push the tag and create a GitHub release with the matching changelog. If publication fails, check the registry before retrying.
 
-CI only tests pull requests and pushes. Publishing is manual.
+CI tests pull requests and pushes. Successful pushes to main also deploy the demo to GitHub Pages. npm publishing is manual.
