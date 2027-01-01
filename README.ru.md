@@ -1,5 +1,7 @@
 # Squadix Address
 
+[Демонстрация](https://bafkoo.github.io/squadix-address/) · [Замеры в браузере](https://bafkoo.github.io/squadix-address/#speed)
+
 [English](README.md) · [Как участвовать](CONTRIBUTING.md)
 
 Библиотека для поиска по русскоязычным адресам в памяти. Работает без сети и

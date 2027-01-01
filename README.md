@@ -1,5 +1,7 @@
 # Squadix Address
 
+[Live demo](https://bafkoo.github.io/squadix-address/) · [Browser benchmark](https://bafkoo.github.io/squadix-address/#speed)
+
 [Русский](README.ru.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 Search Russian street addresses in your own records, offline. The TypeScript index
