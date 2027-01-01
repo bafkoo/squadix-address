@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Squadix Address — демо адресного поиска</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./app.js"></script>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#search"
+        ><svg width="35" height="38" viewBox="0 0 36 40" aria-hidden="true">
+          <path
+            fill="#245bfb"
+            fill-rule="evenodd"
+            d="M18 39C15 35 2 24 2 17a16 16 0 1 1 32 0c0 8-13 18-16 22ZM11 17a7 7 0 1 0 14 0 7 7 0 1 0-14 0"
+          /></svg
+        >Squadix <span>Address</span></a
+      >
+      <nav aria-label="Демонстрации">
+        <a href="#search">Поиск</a><a href="#integration">Интеграция</a
+        ><a href="#speed">Производительность</a>
+      </nav>
+      <small class="version">v{{version}}</small>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow"><i></i>Работает локально</div>
+      <h1>Поиск адресов</h1>
+      <p id="intro"></p>
+    </div>
+    <section id="search" class="grid">
+      <div class="card finder">
+        <div class="row"><label for="q">Введите адрес</label><small id="count"></small></div>
+        <div class="field">
+          <span data-icon="search"></span
+          ><input id="q" value="Ленина 12" type="text" autocomplete="off" spellcheck="false" /><button
+            id="clear"
+            aria-label="Очистить запрос"
+            data-icon="clear"
+          ></button>
+        </div>
+        <div class="chips">
+          <button>Ленниа 12</button><button>Садовая 7к2</button><button>Зелёная</button
+          ><button>ГАР 1001</button>
+        </div>
+        <div class="row sub">
+          <strong id="summary" aria-live="polite"></strong><small id="elapsed"></small>
+        </div>
+        <div id="hits"></div>
+        <button hidden id="more">Показать ещё</button>
+      </div>
+      <div class="code card">
+        <div class="row">
+          <strong><span data-icon="code"></span>Результат JSON</strong
+          ><button class="copy" data-target="json" aria-label="Скопировать JSON" data-icon="copy"></button>
+        </div>
+        <pre id="json" tabindex="0"></pre>
+      </div>
+    </section>
+    <section class="grid" id="integration" hidden>
+      <div class="card guide">
+        <h2>Подключение пакета</h2>
+        <p>До публикации установите локальный архив из папки с файлом.</p>
+        <code>npm install ./squadix-address-{{version}}.tgz</code>
+        <h3>Примеры</h3>
+        <div id="examples"></div>
+        <p>
+          Для каждого города создайте отдельный индекс. Поиск вернёт исходные записи вместе с вашими полями.
+        </p>
+      </div>
+      <div class="card code">
+        <div class="row">
+          <strong id="lang"></strong
+          ><button
+            data-target="sample"
+            class="copy"
+            aria-label="Скопировать пример"
+            data-icon="copy"
+          ></button>
+        </div>
+        <pre id="sample" tabindex="0"></pre>
+      </div>
+    </section>
+    <section id="speed" class="card guide" hidden>
+      <h2>Тест в вашем браузере</h2>
+      <p>
+        Выберите размер синтетической базы. Тест выполнится в отдельном потоке без сетевых запросов к адресным
+        сервисам.
+      </p>
+      <div class="controls">
+        <label
+          >Число адресов
+          <select id="size">
+            <option value="1000">1 000</option>
+            <option selected value="10000">10 000</option>
+            <option value="50000">50 000</option>
+          </select></label
+        ><button id="run">Запустить тест</button>
+      </div>
+      <p role="status" id="status">Замеры ещё не проводились.</p>
+      <div id="metrics"></div>
+      <details>
+        <summary>Как устроен тест</summary>
+        <p>
+          На каждой улице 100 домов. Время построения индекса измеряется отдельно от генерации данных. После
+          100 запросов для прогрева выполняются 50 серий по 20 запросов. Поровну чередуются точный поиск,
+          опечатка, префикс и идентификатор. Медиана и 95-й процентиль рассчитаны по среднему времени запроса
+          в каждой серии. Используется performance.now(). Результаты зависят от устройства и нагрузки.
+        </p>
+      </details>
+    </section>
+    <footer>Squadix Address · v{{version}} <a href="./license.txt">MIT License</a></footer>
+  </main>
+</html>

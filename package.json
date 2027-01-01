@@ -46,9 +46,12 @@
     "example": "npm run build && node examples/search.mjs",
     "check": "npm test && node scripts/check-package.mjs",
     "prepack": "npm run build",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "npm run check",
+    "demo:build": "npm run build && node scripts/demo.mjs",
+    "demo": "npm run demo:build && node scripts/serve.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/manrope": "6.0.1",
     "typescript": "5.9.3"
   }
 }

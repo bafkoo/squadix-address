@@ -53,3 +53,6 @@ are preserved. Ask users to select a result before using it for delivery.
 Queries longer than 180 trimmed characters return no hits. Street search expects
 Cyrillic. Fuzzy searches scan street variants. Test latency on your own data.
 The MIT license covers the code. Check redistribution rights for your data separately.
+
+## Interactive demo
+After npm ci, run `npm run demo` and open http://127.0.0.1:4187/. To serve a static build run `npm run demo:build` and host the contents of `site/` over HTTP(S). The demo uses synthetic data and runs benchmarks in a browser worker.
